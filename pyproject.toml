@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-llm-text-processor-mod"
+description = "Modified version of ComfyUI-LLM-text-processor with 10 image inputs and renamed node."
+version = "1.0.0"
+license = {text = "GPL-3.0"}
+dependencies = ["numpy", "Pillow"]
+
+[project.urls]
+Repository = "https://github.com/Eklipsis/ComfyUI-LLM-text-processor-MOD"
+Issues = "https://github.com/Eklipsis/ComfyUI-LLM-text-processor-MOD/issues"
+
+[tool.comfy]
+PublisherId = "stevelasmin4real"
+DisplayName = "LLM-text-processor_MOD"
+Icon = ""
