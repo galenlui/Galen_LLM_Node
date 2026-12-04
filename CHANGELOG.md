@@ -16,6 +16,9 @@ ComfyUI-LLM-text-processor-MOD.
 - `LLM_TEXT_PROCESSOR_LLAMA_TAG` and `LLM_TEXT_PROCESSOR_BACKEND` for the managed
   install, including `latest`.
 - `tests/` with an offline suite and a local-engine run, plus a CI workflow.
+- GitHub Pages landing page under `docs/` and a Comfy Registry publish workflow
+  (`.github/workflows/publish.yml`, skipped until `REGISTRY_ACCESS_TOKEN` is set),
+  with `.comfyignore` keeping tests, docs and CI out of the published package.
 
 ### Changed
 
