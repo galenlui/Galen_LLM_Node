@@ -1,0 +1,16 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+.gitignore text eol=lf
+LICENSE text eol=lf
+NOTICE text eol=lf
+CHANGELOG.md text eol=lf
+*.png binary
+*.jpg binary
+*.gguf binary
+*.dll binary
+*.exe binary
+*.zip binary

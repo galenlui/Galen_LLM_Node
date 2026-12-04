@@ -1,0 +1,17 @@
+Galen_LLM_Node
+Copyright (C) 2026 Galen Lui
+
+This project is a fork of ComfyUI-LLM-text-processor-MOD, which is itself a
+modified version of ComfyUI-LLM-text-processor by KingManiya.
+
+  Original node  https://github.com/KingManiya/ComfyUI-LLM-text-processor
+  MOD fork       https://github.com/Eklipsis/ComfyUI-LLM-text-processor-MOD
+
+It runs inference through llama.cpp (https://github.com/ggml-org/llama.cpp),
+which is downloaded or reused from a folder the user selects; this repository
+ships no llama.cpp binaries and no model weights.
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. See LICENSE for the full text.

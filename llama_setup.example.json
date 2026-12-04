@@ -1,0 +1,6 @@
+{
+  "_comment": "Copy this file to llama_setup.json (git-ignored) and edit it. llama_dir reuses an existing llama.cpp build, so the plugin stores no binaries. Leave llama_dir empty to let the node download tag + backend into vendor/llama.cpp instead. The environment variables LLM_TEXT_PROCESSOR_LLAMA_DIR, LLM_TEXT_PROCESSOR_LLAMA_TAG and LLM_TEXT_PROCESSOR_BACKEND override this file.",
+  "llama_dir": "C:/path/to/llama.cpp/build/bin",
+  "backend": "cuda",
+  "tag": "b12948"
+}

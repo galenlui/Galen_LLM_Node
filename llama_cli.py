@@ -77,7 +77,7 @@ def normalize_llama_seed(seed: int) -> int:
 def build_command(
     model_path: Path,
     mmproj_path: Path | None,
-    system_prompt_path: Path | None,
+    system_prompt_text: str | None,
     images: list | None,
     prompt: str,
     max_tokens: int,
@@ -92,9 +92,10 @@ def build_command(
     seed: int,
     reasoning: str,
     extra_args: list[str] | None = None,
+    llama_dir: str | None = None,
 ) -> tuple[list[str], tuple[Path | None, ...]]:
     cleanup_paths = []
-    cli_paths = ensure_llama_cli_paths()
+    cli_paths = ensure_llama_cli_paths(llama_dir)
     image_paths = []
     if images:
         if mmproj_path is None:
@@ -105,6 +106,16 @@ def build_command(
 
     prompt_path = _write_prompt_file(prompt)
     cleanup_paths.append(prompt_path)
+
+    # llama.cpp takes the system prompt from a file, so linked or typed text is
+    # written out next to the prompt file. This also keeps non-ASCII system
+    # prompt paths out of the command line on Windows.
+    system_prompt_path = None
+    if system_prompt_text:
+        system_prompt_path = _write_temp_text_file(
+            "llm-text-processor-system-prompt-", str(system_prompt_text).strip()
+        )
+        cleanup_paths.append(system_prompt_path)
 
     command = [
         str(cli_paths.cli),

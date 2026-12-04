@@ -80,4 +80,40 @@ def full_system_prompt_path(name: str) -> Path | None:
     return Path(path)
 
 
+def is_system_prompt_preset_name(value: str) -> bool:
+    """True when the text is exactly one of the preset file names."""
+    name = str(value or "").strip()
+    if not name or name == NO_SYSTEM_PROMPT:
+        return False
+    return name in set(system_prompt_options())
+
+
+def system_prompt_text_for(name: str) -> str:
+    path = full_system_prompt_path(name)
+    if path is None:
+        return ""
+    return path.read_text(encoding="utf-8", errors="replace").strip()
+
+
+def resolve_system_prompt(text: str | None, preset: str | None) -> str | None:
+    """Work out the system prompt text to send, or None for no system prompt.
+
+    Text typed on the node, or linked in from a text/String node, wins over the
+    preset dropdown. A value that is exactly a preset file name is still loaded
+    as a preset, so graphs saved before the text input existed keep working.
+    """
+    inline = str(text or "").strip()
+    preset_name = str(preset or NO_SYSTEM_PROMPT).strip()
+
+    if inline and inline != NO_SYSTEM_PROMPT:
+        if is_system_prompt_preset_name(inline):
+            preset_name = inline
+        else:
+            return inline
+
+    if preset_name in ("", NO_SYSTEM_PROMPT):
+        return None
+    return system_prompt_text_for(preset_name)
+
+
 register_folders()

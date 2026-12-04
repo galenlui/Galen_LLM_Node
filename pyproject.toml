@@ -1,15 +1,20 @@
 [project]
-name = "comfyui-llm-text-processor-mod"
-description = "Modified version of ComfyUI-LLM-text-processor with 10 image inputs and renamed node."
+name = "galen-llm-node"
 version = "1.0.0"
+description = "ComfyUI local LLM nodes on llama.cpp: prompt rewriting and captioning with up to 10 image inputs, a connectable system prompt, a llama.cpp path you can set per workflow, and a Chinese node whose first output is clean prompt text."
 license = {text = "GPL-3.0"}
+requires-python = ">=3.10"
 dependencies = ["numpy", "Pillow"]
 
 [project.urls]
-Repository = "https://github.com/Eklipsis/ComfyUI-LLM-text-processor-MOD"
-Issues = "https://github.com/Eklipsis/ComfyUI-LLM-text-processor-MOD/issues"
+Repository = "https://github.com/galenlui/Galen_LLM_Node"
+Issues = "https://github.com/galenlui/Galen_LLM_Node/issues"
+Changelog = "https://github.com/galenlui/Galen_LLM_Node/blob/main/CHANGELOG.md"
 
 [tool.comfy]
-PublisherId = "stevelasmin4real"
-DisplayName = "LLM-text-processor_MOD"
+# Change PublisherId before publishing to the Comfy Registry; it must match the
+# publisher slug on registry.comfy.org.
+PublisherId = "galenlui"
+DisplayName = "Galen_LLM_Node"
 Icon = ""
+IncludesDynamicUI = false

@@ -2,11 +2,12 @@ from __future__ import annotations
 
 from .folder_registry import (
     NO_MMPROJ,
+    NO_SYSTEM_PROMPT,
     full_mmproj_path,
     full_model_path,
-    full_system_prompt_path,
     mmproj_options,
     model_options,
+    resolve_system_prompt,
     system_prompt_options,
 )
 from .llama_cli import (
@@ -29,8 +30,10 @@ class LLMTextProcessor:
                     "default": NO_MMPROJ,
                     "tooltip": "Vision projector GGUF. Required when one or more images are connected.",
                 }),
-                "system_prompt": (system_prompt_options(), {
-                    "tooltip": "System prompt preset from ComfyUI/models/LLM/prompts, or none.",
+                "system_prompt": ("STRING", {
+                    "default": "",
+                    "multiline": False,
+                    "tooltip": "System prompt text. Type it here, or connect a String / text node to this input. Leave it empty to use the preset file selected at the bottom of the node.",
                 }),
                 "prompt": ("STRING", {
                     "default": "Describe this image in detail.",
@@ -160,6 +163,14 @@ class LLMTextProcessor:
                     "multiline": False,
                     "tooltip": "Optional advanced llama.cpp parameters. Leave empty for normal use.",
                 }),
+                # Declared last on purpose: ComfyUI restores an existing node's
+                # widgets_values by position, so a new widget placed in the middle
+                # would shift every value after it in graphs saved before it
+                # existed. Appending keeps old graphs loading unchanged.
+                "system_prompt_preset": (system_prompt_options(), {
+                    "default": NO_SYSTEM_PROMPT,
+                    "tooltip": "System prompt preset from ComfyUI/models/LLM/prompts. Used only when the system_prompt text is empty. A system_prompt value that names one of these files still loads it.",
+                }),
             },
         }
 
@@ -172,7 +183,7 @@ class LLMTextProcessor:
     )
     FUNCTION = "generate"
     CATEGORY = "LLM Text Processor"
-    TITLE = "LLM-text-processor_MOD"
+    TITLE = "Galen LLM Text Processor (EN)"
 
     @classmethod
     def VALIDATE_INPUTS(
@@ -211,6 +222,7 @@ class LLMTextProcessor:
         image_8=None,
         image_9=None,
         image_10=None,
+        system_prompt_preset: str = NO_SYSTEM_PROMPT,
         enable_processing: bool = True,
         extra_args: str = "",
     ):
@@ -219,7 +231,6 @@ class LLMTextProcessor:
 
         current_models = model_options()
         current_mmprojs = mmproj_options()
-        current_system_prompts = system_prompt_options()
 
         if model not in current_models:
             raise ValueError(f"Model not found: {model}")
@@ -227,12 +238,14 @@ class LLMTextProcessor:
         if mmproj not in current_mmprojs:
             raise ValueError(f"mmproj not found: {mmproj}")
 
-        if system_prompt not in current_system_prompts:
-            raise ValueError(f"System prompt preset not found: {system_prompt}")
+        # Text typed on the node, or linked from a text node, wins over the
+        # preset dropdown. A value that is exactly a preset file name still
+        # loads that file, so graphs saved before the text input existed keep
+        # working unchanged.
+        system_prompt_text = resolve_system_prompt(system_prompt, system_prompt_preset)
 
         model_path = full_model_path(model)
         mmproj_path = full_mmproj_path(mmproj)
-        system_prompt_path = full_system_prompt_path(system_prompt)
         parsed_extra_args = split_extra_args(extra_args)
 
         images = [
@@ -246,7 +259,7 @@ class LLMTextProcessor:
         command, cleanup_paths = build_command(
             model_path=model_path,
             mmproj_path=mmproj_path,
-            system_prompt_path=system_prompt_path,
+            system_prompt_text=system_prompt_text,
             images=images,
             prompt=prompt,
             max_tokens=max_tokens,
@@ -271,4 +284,4 @@ class LLMTextProcessor:
 
 
 NODE_CLASS_MAPPINGS = {"LLMTextProcessor_MOD": LLMTextProcessor}
-NODE_DISPLAY_NAME_MAPPINGS = {"LLMTextProcessor_MOD": "LLM-text-processor_MOD"}
+NODE_DISPLAY_NAME_MAPPINGS = {"LLMTextProcessor_MOD": "Galen LLM Text Processor (EN)"}
