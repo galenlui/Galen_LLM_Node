@@ -1,7 +1,9 @@
 # 使用说明：本地LLM·提示词处理器（中文）
 
+仓库：<https://github.com/galenlui/Galen_LLM_Node> · 文档站：<https://galenlui.github.io/Galen_LLM_Node/> · English: [README.md](README.md)
+
 节点类名 `LLMTextProcessor_CN`，分类 `LLM Text Processor`。原来的英文节点
-`LLM-text-processor_MOD` 保留不变，旧工作流照旧加载。
+`Galen LLM Text Processor (EN)`（类名 `LLMTextProcessor_MOD`）保留不变，旧工作流照旧加载。
 
 ## 0. 让改动生效
 

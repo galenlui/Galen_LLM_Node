@@ -2,18 +2,19 @@
 name = "galen-llm-node"
 version = "1.0.0"
 description = "ComfyUI local LLM nodes on llama.cpp: prompt rewriting and captioning with up to 10 image inputs, a connectable system prompt, a llama.cpp path you can set per workflow, and a Chinese node whose first output is clean prompt text."
-license = {text = "GPL-3.0"}
+license = "GPL-3.0-or-later"
 requires-python = ">=3.10"
-dependencies = ["numpy", "Pillow"]
+dependencies = ["numpy", "pillow"]
 
 [project.urls]
 Repository = "https://github.com/galenlui/Galen_LLM_Node"
+Documentation = "https://galenlui.github.io/Galen_LLM_Node/"
 Issues = "https://github.com/galenlui/Galen_LLM_Node/issues"
 Changelog = "https://github.com/galenlui/Galen_LLM_Node/blob/main/CHANGELOG.md"
 
 [tool.comfy]
-# Change PublisherId before publishing to the Comfy Registry; it must match the
-# publisher slug on registry.comfy.org.
+# PublisherId must equal the publisher id on https://registry.comfy.org (the text
+# after the @ on your profile). It is globally unique and cannot be changed later.
 PublisherId = "galenlui"
 DisplayName = "Galen_LLM_Node"
 Icon = ""

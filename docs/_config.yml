@@ -1,0 +1,4 @@
+theme: jekyll-theme-minimal
+title: Galen_LLM_Node
+description: ComfyUI 本地 LLM 节点（llama.cpp）· 提示词改写 / 图片描述 / 纯净提示词输出
+show_downloads: false

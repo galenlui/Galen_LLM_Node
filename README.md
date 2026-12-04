@@ -3,6 +3,8 @@
 [![CI](https://github.com/galenlui/Galen_LLM_Node/actions/workflows/ci.yml/badge.svg)](https://github.com/galenlui/Galen_LLM_Node/actions/workflows/ci.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
+Docs site: <https://galenlui.github.io/Galen_LLM_Node/> · 中文用法: [README_CN.md](README_CN.md)
+
 Local LLM nodes for ComfyUI running on [llama.cpp](https://github.com/ggml-org/llama.cpp):
 prompt writing and rewriting, translation, captioning, extraction and other text work
 with the GGUF models you already have. Models are discovered from

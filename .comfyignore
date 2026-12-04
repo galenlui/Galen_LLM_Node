@@ -1,0 +1,7 @@
+# Development-only files kept out of the published registry package.
+# comfy node publish otherwise ships everything git tracks.
+tests/
+docs/
+.github/
+.gitattributes
+CHANGELOG.md
